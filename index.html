@@ -377,7 +377,7 @@ async function refresh(){
     throw new Error('Erro ao carregar produtos');
   }
 
-  const data = await response.json();
+  products = Array.isArray(data) ? data : [];
   products = Array.isArray(data) ? data : (data.products || []);
   render();
 }
