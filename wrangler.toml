@@ -1,13 +1,14 @@
+
 name = "new-supply-agency"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-29"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "new-supply-db"
-database_id = "COLE_AQUI_O_DATABASE_ID_DO_D1"
+database_name = "new-supply-agency-db"
+database_id = "76977fe9-9095-4b79-9fa2-80dbfb58c889"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
 binding = "IMAGES"
-bucket_name = "new-supply-images"
+bucket_name = "new-supply-agency-images"
