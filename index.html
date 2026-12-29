@@ -369,18 +369,27 @@ if(e.key==='ArrowLeft')changeDetailImage(-1);
 });
 
 async function refresh(){
-products=(await allProducts()).sort((a,b)=>(b.updated||0)-(a.updated||0));
-render();
+  const response = await fetch('/api/products', {
+    cache: 'no-store'
+  });
+
+  if(!response.ok){
+    throw new Error('Erro ao carregar produtos');
+  }
+
+  const data = await response.json();
+  products = Array.isArray(data) ? data : [];
+  render();
 }
 
 (async()=>{
-try{
-db=await openDB();
-await refresh();
-}catch(e){
-console.error(e);
-$('products').innerHTML='<p>Não foi possível iniciar o armazenamento local neste navegador.</p>';
-}
+  try{
+    await refresh();
+  }catch(e){
+    console.error(e);
+    $('products').innerHTML =
+      '<p>Não foi possível carregar os produtos. Tente novamente.</p>';
+  }
 })();
 </script>
 </body>
