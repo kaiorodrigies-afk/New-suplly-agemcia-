@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -103,7 +104,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </style>
 </head>
 <body>
-
 <header>
 <div class="wrap head">
 <a class="brand" href="#inicio" aria-label="New Supply Agency - início">
@@ -112,7 +112,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </a>
 </div>
 </header>
-
 <section class="hero" id="inicio">
 <div class="wrap">
 <div class="eyebrow">Tecnologia • qualidade • confiança</div>
@@ -125,7 +124,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </div>
 </div>
 </section>
-
 <main class="wrap">
 <div class="section-top">
 <div>
@@ -137,7 +135,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </div>
 
 <div class="products" id="products"></div>
-
 <section class="payments">
 <h3>Formas de pagamento</h3>
 <div class="payrow">
@@ -147,7 +144,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </div>
 <p class="pay-note">Frete a combinar. Consulte as opções de pagamento e entrega diretamente com nosso atendimento.</p>
 </section>
-
 <section class="support" id="contato">
 <div>
 <div class="eyebrow">Atendimento</div>
@@ -157,12 +153,10 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 <a class="btn" href="https://wa.me/5531997305362" target="_blank" rel="noopener">Entre em contato ↗</a>
 </section>
 </main>
-
 <section id="termos" class="wrap" style="padding:0 0 28px;color:#617684;font-size:11px;line-height:1.6">
 <b>Termos e condições</b>
 <p>As informações, preços, disponibilidade, formas de pagamento e condições de cada produto devem ser confirmados diretamente com a New Supply Agency antes da compra. As imagens e descrições devem corresponder ao produto anunciado.</p>
 </section>
-
 <footer>
 <div class="wrap foot">
 <div>
@@ -175,7 +169,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </div>
 </div>
 </footer>
-
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
 <article class="detail-box">
 <button class="detail-close" id="closeDetail" type="button" aria-label="Fechar">×</button>
@@ -191,7 +184,6 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 </div>
 </article>
 </div>
-
 <script>
 const DB_NAME='newSupplyAgencyDB';
 const STORE='products';
@@ -205,7 +197,6 @@ let detailIndex=0;
 const $=id=>document.getElementById(id);
 
 $('year').textContent=new Date().getFullYear();
-
 function openDB(){
 return new Promise((resolve,reject)=>{
 const req=indexedDB.open(DB_NAME,1);
@@ -219,7 +210,6 @@ req.onsuccess=()=>resolve(req.result);
 req.onerror=()=>reject(req.error);
 });
 }
-
 function allProducts(){
 return new Promise((resolve,reject)=>{
 const tx=db.transaction(STORE,'readonly');
@@ -244,7 +234,6 @@ return String(s??'').replace(/[&<>"']/g,c=>({
 "'":'&#39;'
 }[c]));
 }
-
 function whatsappLink(name){
 const message=`Olá! Gostaria de comprar esse produto: ${name}. Tenho interesse nesse produto e queria mais informações.`;
 return `https://wa.me/5531997305362?text=${encodeURIComponent(message)}`;
@@ -255,7 +244,6 @@ const root=$('products');
 root.innerHTML='';
 
 $('productCount').textContent=`${products.length} ${products.length===1?'produto':'produtos'}`;
-
 if(!products.length){
 root.innerHTML='<div class="empty" style="grid-column:1/-1;background:#fff;border:1px dashed #b9d2df;border-radius:18px;padding:35px"><div style="font-size:36px">＋</div><b>Nossos produtos aparecerão aqui</b><small>Em breve, novidades da New Supply Agency.</small></div>';
 }
@@ -264,12 +252,11 @@ for(const p of products){
 const card=document.createElement('article');
 card.className='product';
 
-const imgs=(p.images||[]).slice(0,MAX_IMAGES);
-
+const imgs=(Array.isArray(p.images)?p.images:[]).slice(0,MAX_IMAGES);
 card.innerHTML=`
 <div class="gallery">
 ${imgs.length
-? `<img class="active" alt="${safe(p.name)}" src="${imgs[0]}">`
+? `<img class="active" alt="${safe(p.name)}" src="${safe(imgs[0])}">`
 : `<div class="empty"><div style="font-size:38px">▧</div><b>Imagem do produto</b><small>Fotos do produto</small></div>`}
 <span class="condition" style="position:absolute;left:12px;top:12px">${imgs.length} ${imgs.length===1?'foto':'fotos'}</span>
 </div>
@@ -281,7 +268,6 @@ ${imgs.length
 <div class="installments">${safe(p.installments||'Condições de pagamento a combinar')}</div>
 <div class="actions"><span class="btn btn-primary">Ver produto e fotos</span></div>
 </div>`;
-
 card.addEventListener('click',()=>openDetail(p.id));
 root.appendChild(card);
 }
@@ -293,7 +279,6 @@ if(!p)return;
 
 detailProduct=p;
 detailIndex=0;
-
 $('detailCondition').textContent=`${p.condition} · ${p.status}`;
 $('detailName').textContent=p.name;
 $('detailDescription').textContent=p.description||'Consulte mais informações com nosso atendimento.';
@@ -306,9 +291,8 @@ renderDetailGallery();
 $('detailOverlay').classList.add('open');
 document.body.style.overflow='hidden';
 }
-
 function renderDetailGallery(){
-const imgs=(detailProduct?.images||[]).slice(0,MAX_IMAGES);
+const imgs=(Array.isArray(detailProduct?.images)?detailProduct.images:[]).slice(0,MAX_IMAGES);
 const gallery=$('detailGallery');
 const dots=$('detailDots');
 
@@ -319,9 +303,8 @@ return;
 }
 
 gallery.innerHTML=imgs.map((src,i)=>`
-<img src="${src}" alt="${safe(detailProduct.name)} - imagem ${i+1}" class="${i===detailIndex?'active':''}">
+<img src="${safe(src)}" alt="${safe(detailProduct.name)} - imagem ${i+1}" class="${i===detailIndex?'active':''}">
 `).join('');
-
 gallery.innerHTML+=imgs.length>1
 ? '<div class="arrows"><button type="button" id="detailPrev" aria-label="Imagem anterior">‹</button><button type="button" id="detailNext" aria-label="Próxima imagem">›</button></div>'
 : '';
@@ -341,9 +324,8 @@ changeDetailImage(1);
 };
 }
 }
-
 function changeDetailImage(delta){
-const n=(detailProduct?.images||[]).slice(0,MAX_IMAGES).length;
+const n=(Array.isArray(detailProduct?.images)?detailProduct.images:[]).slice(0,MAX_IMAGES).length;
 if(!n)return;
 detailIndex=(detailIndex+delta+n)%n;
 renderDetailGallery();
@@ -360,7 +342,6 @@ $('closeDetail').onclick=closeDetail;
 $('detailOverlay').onclick=e=>{
 if(e.target===$('detailOverlay'))closeDetail();
 };
-
 document.addEventListener('keydown',e=>{
 if(!$('detailOverlay').classList.contains('open'))return;
 if(e.key==='Escape')closeDetail();
@@ -368,28 +349,34 @@ if(e.key==='ArrowRight')changeDetailImage(1);
 if(e.key==='ArrowLeft')changeDetailImage(-1);
 });
 
+/* CARREGAMENTO DOS PRODUTOS PELA API DO CLOUDFLARE */
 async function refresh(){
-  const response = await fetch('/api/products', {
-    cache: 'no-store'
-  });
+const response=await fetch('/api/products',{
+method:'GET',
+cache:'no-store'
+});
 
-  if(!response.ok){
-    throw new Error('Erro ao carregar produtos');
-  }
+if(!response.ok){
+throw new Error('Erro ao carregar produtos: '+response.status);
+}
 
-  products = Array.isArray(data) ? data : [];
-  products = Array.isArray(data) ? data : (data.products || []);
-  render();
+const data=await response.json();
+
+products=Array.isArray(data)
+? data
+: (Array.isArray(data.products)?data.products:[]);
+
+render();
 }
 
 (async()=>{
-  try{
-    await refresh();
-  }catch(e){
-    console.error(e);
-    $('products').innerHTML =
-      '<p>Não foi possível carregar os produtos. Tente novamente.</p>';
-  }
+try{
+await refresh();
+}catch(e){
+console.error('Erro ao carregar produtos:',e);
+$('products').innerHTML=
+'<p>Não foi possível carregar os produtos. Tente novamente.</p>';
+}
 })();
 </script>
 </body>
