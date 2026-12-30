@@ -351,22 +351,22 @@ if(e.key==='ArrowLeft')changeDetailImage(-1);
 
 /* CARREGAMENTO DOS PRODUTOS PELA API DO CLOUDFLARE */
 async function refresh(){
-const response=await fetch('/api/products',{
-method:'GET',
-cache:'no-store'
-});
+  const response = await fetch('/api/products', {
+    method: 'GET',
+    cache: 'no-store'
+  });
 
-if(!response.ok){
-throw new Error('Erro ao carregar produtos: '+response.status);
-}
+  if(!response.ok){
+    throw new Error('Erro ao carregar produtos: ' + response.status);
+  }
 
-const data=await response.json();
+  const data = await response.json();
 
-products=Array.isArray(data)
-? data
-: (Array.isArray(data.products)?data.products:[]);
+  products = Array.isArray(data)
+    ? data
+    : (Array.isArray(data.products) ? data.products : []);
 
-render();
+  render();
 }
 
 (async()=>{
