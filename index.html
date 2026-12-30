@@ -180,7 +180,14 @@ footer{background:#e5f1f7;border-top:1px solid #d1e2eb;padding:25px 0 30px}
 <div class="desc" id="detailDescription"></div>
 <div class="price" id="detailPrice"></div>
 <div class="installments" id="detailInstallments"></div>
-<a class="btn btn-primary" id="detailBuy" target="_blank" rel="noopener">Comprar pelo WhatsApp ↗</a>
+<div class="actions" style="flex-direction:column">
+  <a class="btn btn-primary" id="buyPickup" target="_blank" rel="noopener">
+    Retirada no local com Caio
+  </a>
+  <a class="btn btn-outline" id="buyDelivery" target="_blank" rel="noopener">
+    Comprar com frete pelo WhatsApp
+  </a>
+</div>
 </div>
 </article>
 </div>
@@ -234,9 +241,15 @@ return String(s??'').replace(/[&<>"']/g,c=>({
 "'":'&#39;'
 }[c]));
 }
-function whatsappLink(name){
-const message=`Olá! Gostaria de comprar esse produto: ${name}. Tenho interesse nesse produto e queria mais informações.`;
-return `https://wa.me/5531997305362?text=${encodeURIComponent(message)}`;
+function whatsappLinkPickup(p){
+  const message=`Olá! Tenho interesse no produto ${p.name}, no valor de ${money(p.price)}. Gostaria de combinar a retirada no local.`;
+  return `https://wa.me/5531997305362?text=${encodeURIComponent(message)}`;
+}
+
+function whatsappLinkDelivery(p){
+  const message=`Olá! Tenho interesse no produto ${p.name}, no valor de ${money(p.price)}. Gostaria de consultar o frete e as opções de entrega.`;
+  return `https://wa.me/5531995567044?text=${encodeURIComponent(message)}`;
+}
 }
 
 function render(){
