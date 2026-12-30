@@ -297,7 +297,8 @@ $('detailName').textContent=p.name;
 $('detailDescription').textContent=p.description||'Consulte mais informações com nosso atendimento.';
 $('detailPrice').textContent=money(p.price);
 $('detailInstallments').textContent=p.installments||'Condições de pagamento a combinar';
-$('detailBuy').href=whatsappLink(p.name);
+$('buyPickup').href=whatsappLinkPickup(p);
+$('buyDelivery').href=whatsappLinkDelivery(p);
 
 renderDetailGallery();
 
